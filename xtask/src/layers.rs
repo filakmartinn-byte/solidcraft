@@ -56,6 +56,8 @@ pub const TABLE: &[(&str, Class)] = &[
     ("profile", Class::Standalone),
     // a saved design's picture and summary for file browsers, read without the kernel (no workspace dependencies)
     ("design-preview", Class::Standalone),
+    // IFC exchange mapping: record parsing and the kernel adapter's source-geometry services.
+    ("ifc", Class::Layer(1)),
     ("sketch", Class::Layer(1)),
     // sheet development: solidcore's (solidcore-ops' develop and query) with SolidCraft's wording of its refusals
     ("develop", Class::Layer(1)),
@@ -143,6 +145,7 @@ pub const INTRA_LAYER_ORDER: &[&[&str]] = &[
     &["kernel", "sketch"],
     &["kernel", "develop"],
     &["io", "exchange"],
+    &["kernel", "ifc"],
 ];
 
 fn intra_layer_allowed(from: &str, to: &str) -> bool {
